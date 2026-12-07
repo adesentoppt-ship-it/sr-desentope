@@ -1,478 +1,302 @@
-<!doctype html>
-<html lang="pt-PT">
+<!DOCTYPE html>
+<html lang="pt">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Sr. Desentope 24h</title>
-<meta name="description" content="Desentupimentos, limpeza e manutenção geral para a sua casa. Atendimento 24h no Porto, Braga e Aveiro.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SR Desentope e Repara</title>
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SR Desentope">
+<script src="config.js"></script>
 <style>
-  :root {
-    --black: #0a0a0a;
-    --black-soft: #161513;
-    --black-card: #1c1a16;
-    --orange: #efa907;
-    --orange-light: #ffc84a;
-    --orange-dim: #b17e0f;
-    --cream: #f4f1ea;
-    --gray: #a8a49a;
-    --gray-dim: #716d64;
-    --radius: 14px;
-    --max-w: 1180px;
-    --font-display: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
-    --font-body: 'Work Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
-    color-scheme: dark;
-  }
-
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--black);
-    color: var(--cream);
-    font-family: var(--font-body);
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  img, svg { max-width: 100%; }
-  a { color: inherit; text-decoration: none; }
-
-  h1, h2, h3 {
-    font-family: var(--font-display);
-    font-weight: 800;
-    text-wrap: balance;
-    margin: 0;
-    letter-spacing: 0.2px;
-  }
-
-  .container {
-    max-width: var(--max-w);
-    margin: 0 auto;
-    padding-inline: 24px;
-  }
-
-  /* ---------- Header ---------- */
-  .site-header {
-    position: sticky;
-    top: env(safe-area-inset-top, 0px);
-    z-index: 50;
-    background: rgba(10,10,10,0.88);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(239,169,7,0.22);
-  }
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding-block: 12px;
-  }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand-logo { width: 42px; height: 42px; flex-shrink: 0; }
-  .brand-name {
-    font-family: var(--font-display);
-    font-size: 1.3rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    color: var(--orange);
-    line-height: 1;
-  }
-  .brand-name b { color: var(--cream); font-weight: 800; }
-
-  .nav { display: none; gap: 28px; }
-  .nav a {
-    color: var(--gray);
-    font-weight: 500;
-    font-size: 0.95rem;
-    transition: color 0.2s;
-  }
-  .nav a:hover { color: var(--orange); }
-
-  @media (min-width: 760px) {
-    .nav { display: flex; }
-  }
-
-  /* ---------- Buttons ---------- */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 11px 22px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 0.95rem;
-    border: 1.5px solid transparent;
-    cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
-    white-space: nowrap;
-  }
-  .btn:hover { transform: translateY(-2px); }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--orange-light), var(--orange));
-    color: #171205;
-    box-shadow: 0 8px 20px rgba(239,169,7,0.22);
-  }
-  .btn-primary:hover { box-shadow: 0 12px 26px rgba(239,169,7,0.32); }
-  .btn-outline {
-    background: transparent;
-    border-color: rgba(244,241,234,0.3);
-    color: var(--cream);
-  }
-  .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
-  .btn-lg { padding: 16px 30px; font-size: 1.05rem; }
-
-  /* ---------- Hero ---------- */
-  .hero {
-    position: relative;
-    padding-block: 84px 56px;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: -20% -10% auto -10%;
-    height: 480px;
-    background: radial-gradient(ellipse at 50% 0%, rgba(239,169,7,0.22), transparent 65%);
-    pointer-events: none;
-  }
-  .hero-inner { position: relative; text-align: center; }
-  .eyebrow {
-    display: inline-flex;
-    gap: 10px;
-    color: var(--orange);
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    font-weight: 700;
-    font-size: 0.78rem;
-    margin: 0 0 18px;
-  }
-  .hero h1 {
-    font-size: clamp(3rem, 9vw, 5.4rem);
-    line-height: 0.95;
-    margin-bottom: 22px;
-  }
-  .hero h1 .accent { color: var(--orange); }
-  .hero-lead {
-    max-width: 560px;
-    margin: 0 auto 34px;
-    color: var(--gray);
-    font-size: 1.15rem;
-  }
-  .hero-actions {
-    display: flex;
-    gap: 14px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-bottom: 28px;
-  }
-  .hero-areas {
-    color: var(--gray-dim);
-    font-size: 0.95rem;
-  }
-  .hero-areas b { color: var(--orange); font-weight: 700; }
-
-  /* ---------- Ticker ---------- */
-  .ticker {
-    background: var(--orange);
-    color: #171205;
-    overflow: hidden;
-    padding-block: 13px;
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: 1px;
-    font-size: 1.05rem;
-  }
-  .ticker-track {
-    display: flex;
-    gap: 32px;
-    width: max-content;
-    white-space: nowrap;
-    animation: ticker 26s linear infinite;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ticker-track { animation: none; }
-  }
-  @keyframes ticker {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  /* ---------- Sections ---------- */
-  .section { padding-block: 76px; }
-  .section-soft { background: var(--black-soft); }
-  .section-head { max-width: 620px; margin-bottom: 40px; }
-  .section-head h2 { font-size: clamp(2rem, 4.5vw, 2.8rem); margin-bottom: 12px; }
-  .section-head p { color: var(--gray); margin: 0; font-size: 1.05rem; }
-  .kicker {
-    display: block;
-    color: var(--orange);
-    font-weight: 700;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    font-size: 0.78rem;
-    margin-bottom: 10px;
-  }
-
-  .grid { display: grid; gap: 14px; }
-  .grid-4 { grid-template-columns: repeat(4, 1fr); }
-  .grid-3 { grid-template-columns: repeat(3, 1fr); }
-  @media (max-width: 860px) {
-    .grid-4 { grid-template-columns: repeat(2, 1fr); }
-    .grid-3 { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 480px) {
-    .grid-4, .grid-3 { grid-template-columns: 1fr; }
-  }
-
-  .card {
-    background: var(--black-card);
-    border: 1px solid rgba(239,169,7,0.15);
-    border-radius: var(--radius);
-    padding: 22px 18px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-weight: 600;
-    transition: border-color 0.2s, transform 0.2s;
-  }
-  .card:hover { border-color: rgba(239,169,7,0.55); transform: translateY(-3px); }
-  .card .ico {
-    width: 38px; height: 38px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    border-radius: 50%;
-    background: rgba(239,169,7,0.12);
-    color: var(--orange);
-  }
-  .card .ico svg { width: 19px; height: 19px; }
-
-  .repairs-note {
-    margin-top: 24px;
-    color: var(--gray);
-    font-size: 0.98rem;
-    border-left: 3px solid var(--orange);
-    padding-left: 14px;
-  }
-
-  /* ---------- Areas ---------- */
-  .areas-grid { text-align: left; }
-  .area-card {
-    position: relative;
-    background: linear-gradient(160deg, rgba(239,169,7,0.10), transparent 70%);
-    border: 1px solid rgba(239,169,7,0.32);
-    border-radius: var(--radius);
-    padding: 30px 24px;
-  }
-  .area-card .num {
-    font-family: var(--font-display);
-    font-size: 0.85rem;
-    color: var(--orange-dim);
-    letter-spacing: 2px;
-    display: block;
-    margin-bottom: 6px;
-  }
-  .area-card h3 {
-    font-size: 2.1rem;
-    color: var(--orange);
-    margin-bottom: 6px;
-  }
-  .area-card p { color: var(--gray); margin: 0; font-size: 0.98rem; }
-
-  /* ---------- CTA band ---------- */
-  .cta-section {
-    background: linear-gradient(135deg, #221a04, var(--black) 70%);
-    text-align: center;
-  }
-  .cta-section h2 { font-size: clamp(2rem, 5vw, 2.8rem); margin-bottom: 10px; }
-  .cta-section p { color: var(--gray); margin: 0 0 30px; font-size: 1.05rem; }
-
-  /* ---------- Footer ---------- */
-  .site-footer {
-    background: var(--black-soft);
-    border-top: 1px solid rgba(239,169,7,0.18);
-    padding-block: 44px calc(44px + env(safe-area-inset-bottom, 0px));
-  }
-  .footer-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 12px;
-  }
-  .footer-inner p { color: var(--gray); margin: 0; max-width: 460px; font-size: 0.95rem; }
-  .footer-phone a { color: var(--orange); font-weight: 700; font-size: 1.15rem; }
-  .footer-copy { font-size: 0.8rem; color: var(--gray-dim); margin-top: 6px; }
-
-  /* ---------- Floating call button ---------- */
-  .call-fab {
-    position: fixed;
-    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-    right: 20px;
-    width: 56px; height: 56px;
-    border-radius: 50%;
-    background: var(--orange);
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 10px 26px rgba(0,0,0,0.45);
-    z-index: 60;
-  }
-  .call-fab svg { width: 24px; height: 24px; color: #171205; }
+:root{--am:#F5B301;--bg:#0b0b0b;--c1:#161616;--c2:#222;--tx:#f2f2f2;--m:#a9a9a9;--ok:#3ecf6e;--err:#ff5a5a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:80px}
+header{position:sticky;top:0;z-index:5;background:#000;display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--am)}
+header img{width:38px;height:38px;border-radius:8px}
+header .t{flex:1;font-weight:800;letter-spacing:.3px}
+header .t span{color:var(--am)}
+header button{background:none;border:1px solid #444;color:var(--m);border-radius:8px;padding:6px 10px}
+main{max-width:720px;margin:0 auto;padding:12px 14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;border-top:1px solid #333;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--m);padding:10px 4px;font-size:13px}
+nav button.on{color:var(--am);font-weight:700}
+nav button b{display:block;font-size:20px}
+.card{background:var(--c1);border:1px solid #2a2a2a;border-radius:14px;padding:12px 14px;margin:10px 0}
+.job{border-left:4px solid var(--am);cursor:pointer}
+.job.Concluído{border-left-color:var(--ok)}.job.Cancelado,.job.Orçamento.recusado{border-left-color:#777}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.m{color:var(--m);font-size:13px}
+.big{font-size:22px;font-weight:800}
+.badge{font-size:12px;padding:2px 8px;border-radius:20px;background:var(--c2);color:var(--m)}
+.badge.pp{background:#3a2b00;color:var(--am)}
+.badge.ok{background:#0f3020;color:var(--ok)}
+h2{font-size:17px;margin:16px 0 6px}
+h3{font-size:14px;color:var(--am);margin:14px 0 4px;text-transform:uppercase;letter-spacing:.5px}
+label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}
+input,select,textarea{width:100%;background:var(--c2);color:var(--tx);border:1px solid #333;border-radius:10px;padding:11px;font-size:16px;font-family:inherit}
+textarea{min-height:70px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{background:var(--am);color:#000;border:0;border-radius:12px;padding:13px 16px;font-weight:800;font-size:16px;width:100%;margin-top:14px}
+.btn2{background:var(--c2);color:var(--tx);border:1px solid #3a3a3a;border-radius:10px;padding:9px 12px;font-size:14px}
+.btn2.am{border-color:var(--am);color:var(--am)}
+.del{background:none;border:1px solid #522;color:var(--err);border-radius:10px;padding:10px;width:100%;margin-top:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:4px 0 8px}
+.tabs button{white-space:nowrap;background:var(--c2);border:1px solid #333;color:var(--m);border-radius:20px;padding:7px 12px;font-size:14px}
+.tabs button.on{background:var(--am);color:#000;border-color:var(--am);font-weight:700}
+.acts{display:flex;gap:6px;margin-top:8px}
+.acts a{flex:1;text-align:center;text-decoration:none;background:var(--c2);color:var(--tx);border-radius:10px;padding:8px 4px;font-size:13px}
+.kpi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.kpi div{background:var(--c2);border-radius:10px;padding:8px 4px}
+.kpi b{display:block;font-size:16px}
+.pos{color:var(--ok)}.neg{color:var(--err)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 4px;border-bottom:1px solid #2a2a2a;text-align:right}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--m);font-weight:600;font-size:12px}
+#login{max-width:360px;margin:40px auto;text-align:center}
+#login img{width:200px;border-radius:20px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;border:1px solid var(--am);padding:10px 16px;border-radius:12px;display:none;z-index:9}
+.rep{background:#1d1a10;border:1px dashed var(--am);border-radius:12px;padding:4px 12px 12px;margin-top:10px}
+.hide{display:none}
 </style>
-
-<!-- shared logo mark, referenced via <use> -->
-<svg width="0" height="0" style="position:absolute">
-  <symbol id="logo-mark" viewBox="0 0 240 240">
-    <circle cx="120" cy="120" r="116" fill="#0a0a0a" stroke="#efa907" stroke-width="6"/>
-    <circle cx="120" cy="120" r="98" fill="none" stroke="#efa907" stroke-width="1.5" opacity="0.35"/>
-    <g transform="translate(120,128)">
-      <path d="M0,-58 C24,-58 42,-38 42,-14 C42,16 22,40 0,64 C-22,40 -42,16 -42,-14 C-42,-38 -24,-58 0,-58 Z" fill="#efa907"/>
-      <path d="M-46,-6 a15,15 0 1,1 15,15 l-9,9 -18,-18 z" fill="#0a0a0a"/>
-      <path d="M46,-6 a15,15 0 1,0 -15,15 l9,9 18,-18 z" fill="#0a0a0a"/>
-      <rect x="-6" y="-2" width="12" height="46" rx="3" fill="#0a0a0a" transform="rotate(45)"/>
-    </g>
-    <text x="120" y="207" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="28" fill="#efa907">SR</text>
-  </symbol>
-</svg>
-
-<header class="site-header">
-  <div class="container header-inner">
-    <a href="#top" class="brand">
-      <svg class="brand-logo"><use href="#logo-mark"/></svg>
-      <span class="brand-name">SR <b>DESENTOPE</b></span>
-    </a>
-    <nav class="nav">
-      <a href="#servicos">Serviços</a>
-      <a href="#reparacoes">Reparações</a>
-      <a href="#areas">Áreas</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-    <a href="tel:+351931179991" class="btn btn-primary">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      931 179 991
-    </a>
-  </div>
-</header>
-
-<main id="top">
-
-  <section class="hero">
-    <div class="container hero-inner">
-      <p class="eyebrow">Rápido · Eficiente · Confiável</p>
-      <h1>Atendimento <span class="accent">24h</span></h1>
-      <p class="hero-lead">Desentupimentos, limpeza e manutenção geral para a sua casa. Entre em contacto e fale connosco — respondemos já.</p>
-      <div class="hero-actions">
-        <a href="tel:+351931179991" class="btn btn-primary btn-lg">Seja atendido agora</a>
-        <a href="https://wa.me/351931179991" class="btn btn-outline btn-lg" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-      <p class="hero-areas">A atender <b>Porto</b>, <b>Braga</b> e <b>Aveiro</b></p>
-    </div>
-  </section>
-
-  <section class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>◉ BANCA &nbsp;&nbsp; ◉ SANITA &nbsp;&nbsp; ◉ CAIXA &nbsp;&nbsp; ◉ SIFÃO &nbsp;&nbsp; ◉ LAVATÓRIO &nbsp;&nbsp; ◉ BIDÉ &nbsp;&nbsp; ◉ RALO &nbsp;&nbsp; ◉ BANHEIRA &nbsp;&nbsp; ◉ PRUMADA &nbsp;&nbsp; ◉ ASPIRAÇÃO DE FOSSA &nbsp;&nbsp; ◉ INSPEÇÃO DE VÍDEO</span>
-      <span>◉ BANCA &nbsp;&nbsp; ◉ SANITA &nbsp;&nbsp; ◉ CAIXA &nbsp;&nbsp; ◉ SIFÃO &nbsp;&nbsp; ◉ LAVATÓRIO &nbsp;&nbsp; ◉ BIDÉ &nbsp;&nbsp; ◉ RALO &nbsp;&nbsp; ◉ BANHEIRA &nbsp;&nbsp; ◉ PRUMADA &nbsp;&nbsp; ◉ ASPIRAÇÃO DE FOSSA &nbsp;&nbsp; ◉ INSPEÇÃO DE VÍDEO</span>
-    </div>
-  </section>
-
-  <section id="servicos" class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker">O que resolvemos</span>
-        <h2>Desentupimentos</h2>
-        <p>Equipamento profissional e resposta rápida, a qualquer hora do dia ou da noite.</p>
-      </div>
-      <div class="grid grid-4">
-        <div class="card"><span class="ico">🚽</span>Sanita</div>
-        <div class="card"><span class="ico">🧺</span>Banca</div>
-        <div class="card"><span class="ico">📦</span>Caixa</div>
-        <div class="card"><span class="ico">🔧</span>Sifão</div>
-        <div class="card"><span class="ico">🚰</span>Lavatório</div>
-        <div class="card"><span class="ico">🛁</span>Bidé</div>
-        <div class="card"><span class="ico">🕳️</span>Ralo</div>
-        <div class="card"><span class="ico">🛀</span>Banheira</div>
-        <div class="card"><span class="ico">🏢</span>Prumada</div>
-        <div class="card"><span class="ico">🚛</span>Aspiração de Fossa</div>
-        <div class="card"><span class="ico">📹</span>Inspeção de Vídeo</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="reparacoes" class="section section-soft">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker">Mais do que desentupimentos</span>
-        <h2>Reparações</h2>
-        <p>Também tratamos das pequenas e grandes reparações que a sua casa precisa.</p>
-      </div>
-      <div class="grid grid-3">
-        <div class="card"><span class="ico">🪟</span>Estore</div>
-        <div class="card"><span class="ico">🚿</span>Autoclismos</div>
-        <div class="card"><span class="ico">🔥</span>Cilindro</div>
-        <div class="card"><span class="ico">⚡</span>Elétrica</div>
-        <div class="card"><span class="ico">🚪</span>Abertura de Porta</div>
-        <div class="card"><span class="ico">💧</span>Fuga D'Água</div>
-      </div>
-      <p class="repairs-note">Fazemos também limpeza de caleiras, telhado e chaminés.</p>
-    </div>
-  </section>
-
-  <section id="areas" class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker">Onde estamos</span>
-        <h2>Áreas de Atendimento</h2>
-        <p>Atendimento 24 horas nestas zonas — deslocação rápida até à sua porta.</p>
-      </div>
-      <div class="grid grid-3 areas-grid">
-        <div class="area-card">
-          <span class="num">01</span>
-          <h3>Porto</h3>
-          <p>Cidade e Grande Porto</p>
-        </div>
-        <div class="area-card">
-          <span class="num">02</span>
-          <h3>Braga</h3>
-          <p>Cidade e concelhos vizinhos</p>
-        </div>
-        <div class="area-card">
-          <span class="num">03</span>
-          <h3>Aveiro</h3>
-          <p>Cidade e região envolvente</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contacto" class="section cta-section">
-    <div class="container">
-      <h2>Precisa de ajuda agora?</h2>
-      <p>Fale connosco 24 horas por dia, 7 dias por semana.</p>
-      <a href="tel:+351931179991" class="btn btn-primary btn-lg">Ligar: 931 179 991</a>
-    </div>
-  </section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="brand">
-      <svg class="brand-logo" style="width:36px;height:36px"><use href="#logo-mark"/></svg>
-      <span class="brand-name">SR <b>DESENTOPE</b></span>
-    </div>
-    <p>Desentupimentos, limpeza e manutenção geral — Porto, Braga e Aveiro. Atendimento 24h.</p>
-    <p class="footer-phone"><a href="tel:+351931179991">931 179 991</a></p>
-    <p class="footer-copy">© 2026 Sr. Desentope 24h. Todos os direitos reservados.</p>
-  </div>
-</footer>
-
-<a href="tel:+351931179991" class="call-fab" aria-label="Ligar agora">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-</a>
-
 </head>
-<body></body>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script>
+const LOGO = 'logo.png';
+const IVA_TAXA = 0.23;
+const TECNICOS = ['Leo'];
+const ESTADOS = ['Agendado', 'Concluído', 'Orçamento recusado', 'Cancelado'];
+const PAGAMENTOS = ['Por pagar', 'Dinheiro', 'MB Way', 'Transferência', 'Multibanco'];
+const CAT_GASTO = ['Combustível', 'Material e equipamento', 'Portagens / estacionamento', 'Publicidade', 'Telemóvel / internet', 'Seguros', 'Segurança Social', 'Alimentação', 'Carro / manutenção', 'Outros'];
+const CAT_ENTRADA = ['Outra entrada'];
+
+let PIN = '', EU = null, JOBS = [], MOVS = [], VISTA = 'agenda', FILTRO = 'hoje', BUSCA = '';
+try { PIN = localStorage.getItem('sr_pin') || ''; JOBS = JSON.parse(localStorage.getItem('sr_jobs') || '[]'); MOVS = JSON.parse(localStorage.getItem('sr_movs') || '[]'); } catch (e) {}
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = v => Number(String(v == null ? '' : v).replace(',', '.')) || 0;
+const r2 = v => Math.round(v * 100) / 100;
+const eur = v => (Number(v) || 0).toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+const hojeS = () => new Date().toLocaleDateString('sv');
+const dataPT = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : '';
+const DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+const diaSem = d => DIAS[new Date(d + 'T12:00').getDay()];
+function toast(t) { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', 2500); }
+
+async function api(acao, dados) {
+  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ pin: PIN, acao, dados: dados || {} }) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.erro || 'Erro');
+  return j.r;
+}
+function guardarCache() { try { localStorage.setItem('sr_jobs', JSON.stringify(JOBS)); localStorage.setItem('sr_movs', JSON.stringify(MOVS)); } catch (e) {} }
+async function carregar() {
+  try { const [j, m] = await Promise.all([api('listar'), api('mov_listar')]); JOBS = j; MOVS = m; guardarCache(); render(); }
+  catch (e) { toast('Sem ligação: ' + e.message); }
+}
+
+/* ---------- cálculos ---------- */
+const repassado = j => /^Repassado: /.test(j.tecnico || '');
+const fechado = j => j.estado === 'Concluído' || j.estado === 'Orçamento recusado';
+const ivaDe = j => j.fatura === 'Sim' ? r2(num(j.valor) * IVA_TAXA) : 0;
+const totalDe = j => r2(num(j.valor) + ivaDe(j));
+/* o que fica para mim (sem IVA): repassado -> só a minha parte */
+const minhaParteDe = j => repassado(j) ? num(j.minhaParte) : num(j.valor);
+const materialDe = j => repassado(j) ? 0 : num(j.material);
+const recebido = j => fechado(j) && j.pagamento && j.pagamento !== 'Por pagar';
+
+function segunda(d) { const x = new Date(d + 'T12:00'); const k = (x.getDay() + 6) % 7; x.setDate(x.getDate() - k); return x.toLocaleDateString('sv'); }
+function somaDomingo(s) { const x = new Date(s + 'T12:00'); x.setDate(x.getDate() + 6); return x.toLocaleDateString('sv'); }
+function resumo(de, ate) {
+  const dentro = d => d >= de && d <= ate;
+  const js = JOBS.filter(j => recebido(j) && dentro(String(j.data)));
+  const trab = r2(js.reduce((s, j) => s + minhaParteDe(j), 0));
+  const mat = r2(js.reduce((s, j) => s + materialDe(j), 0));
+  const iva = r2(js.reduce((s, j) => s + ivaDe(j), 0));
+  const ms = MOVS.filter(m => dentro(String(m.data)));
+  const outras = r2(ms.filter(m => m.tipo === 'Entrada').reduce((s, m) => s + num(m.valor), 0));
+  const gastos = r2(ms.filter(m => m.tipo !== 'Entrada').reduce((s, m) => s + num(m.valor), 0));
+  const ent = r2(trab + outras), sai = r2(gastos + mat);
+  return { n: js.length, trab, outras, ent, gastos, mat, sai, lucro: r2(ent - sai), iva };
+}
+
+/* ---------- ecrãs ---------- */
+function render() {
+  if (!EU) return vLogin();
+  const v = { agenda: vAgenda, novo: () => vForm({}), fin: vFin }[VISTA] || vAgenda;
+  $('#app').innerHTML = `<header><img src="${LOGO}" alt=""><div class="t"><span>SR</span> Desentope e Repara<div class="m">Olá, ${esc(EU.nome)}</div></div><button onclick="sair()">Sair</button></header><main id="main"></main>
+  <nav>${[['agenda', '📅', 'Agenda'], ['novo', '➕', 'Novo'], ['fin', '💶', 'Finanças']].map(([k, i, t]) => `<button class="${VISTA === k ? 'on' : ''}" onclick="ir('${k}')"><b>${i}</b>${t}</button>`).join('')}</nav>`;
+  v();
+}
+function ir(k) { VISTA = k; render(); window.scrollTo(0, 0); }
+
+function vLogin() {
+  $('#app').innerHTML = `<div id="login"><img src="${LOGO}" alt="SR Desentope e Repara"><h2>Agenda de Trabalhos</h2>
+  <input id="pin" type="password" inputmode="numeric" placeholder="PIN" style="text-align:center;font-size:22px;letter-spacing:6px" onkeydown="if(event.key==='Enter')entrar()">
+  <button class="btn" onclick="entrar()">Entrar</button></div>`;
+}
+async function entrar() {
+  PIN = $('#pin').value.trim();
+  try { EU = await api('login'); try { localStorage.setItem('sr_pin', PIN); } catch (e) {} VISTA = 'agenda'; render(); carregar(); }
+  catch (e) { toast(e.message); }
+}
+function sair() { PIN = ''; EU = null; try { localStorage.removeItem('sr_pin'); } catch (e) {} render(); }
+
+function cardJob(j) {
+  const tel = String(j.telefone || '').replace(/\D/g, '');
+  const wa = tel ? (tel.length === 9 ? '351' + tel : tel) : '';
+  const pago = recebido(j);
+  return `<div class="card job ${esc(j.estado)}" onclick="editar('${esc(j.id)}')">
+   <div class="row"><b>${esc(j.hora || '--:--')}</b><span class="sp">${esc(j.nome || 'Sem nome')}</span><span class="badge">${esc(j.estado || 'Agendado')}</span></div>
+   <div class="m">${esc(j.servico || '')}${j.morada ? ' · ' + esc(j.morada) : ''}</div>
+   <div class="row m" style="margin-top:4px">${repassado(j) ? '🔁 ' + esc(j.tecnico) : '👷 ' + esc(j.tecnico || 'Leo')}<span class="sp"></span>
+   ${num(j.valor) ? `<b style="color:var(--tx)">${eur(totalDe(j))}</b>` : ''}
+   ${fechado(j) ? `<span class="badge ${pago ? 'ok' : 'pp'}">${pago ? '✅ ' + esc(j.pagamento) : '⏳ Por pagar'}</span>` : ''}</div>
+   ${repassado(j) ? `<div class="m">💶 Tu recebes: <b style="color:var(--am)">${j.minhaParte !== '' && j.minhaParte != null ? eur(num(j.minhaParte)) : '— (falta preencher)'}</b></div>` : ''}
+   <div class="acts" onclick="event.stopPropagation()">
+    ${tel ? `<a href="tel:${tel}">📞 Ligar</a><a href="https://wa.me/${wa}" target="_blank">💬 WhatsApp</a>` : ''}
+    ${j.morada ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(j.morada)}" target="_blank">📍 Mapa</a>` : ''}
+   </div></div>`;
+}
+
+function vAgenda() {
+  const hoje = hojeS();
+  let L = JOBS.slice();
+  if (BUSCA) { const b = BUSCA.toLowerCase(); L = L.filter(j => [j.nome, j.telefone, j.morada, j.servico, j.nif, j.tecnico].join(' ').toLowerCase().includes(b)); }
+  else if (FILTRO === 'hoje') L = L.filter(j => j.data === hoje);
+  else if (FILTRO === 'prox') L = L.filter(j => j.data >= hoje && !fechado(j) && j.estado !== 'Cancelado');
+  else if (FILTRO === 'pp') L = L.filter(j => fechado(j) && (!j.pagamento || j.pagamento === 'Por pagar'));
+  const desc = FILTRO === 'todos' || FILTRO === 'pp' || BUSCA;
+  L.sort((a, b) => (a.data + a.hora < b.data + b.hora ? -1 : 1) * (desc ? -1 : 1));
+  let html = `<div class="tabs">${[['hoje', 'Hoje'], ['prox', 'Próximos'], ['pp', '⏳ Por pagar'], ['todos', 'Todos']].map(([k, t]) => `<button class="${FILTRO === k && !BUSCA ? 'on' : ''}" onclick="FILTRO='${k}';BUSCA='';render()">${t}</button>`).join('')}</div>
+  <input placeholder="🔎 Procurar cliente, telefone, morada…" value="${esc(BUSCA)}" oninput="BUSCA=this.value;clearTimeout(window._b);window._b=setTimeout(()=>{render();const i=document.querySelector('main input');i.focus();i.setSelectionRange(i.value.length,i.value.length)},300)">`;
+  if (FILTRO === 'pp' && !BUSCA) html += `<div class="card">Por receber: <b style="color:var(--am)">${eur(L.reduce((s, j) => s + (repassado(j) ? num(j.minhaParte) : totalDe(j)), 0))}</b></div>`;
+  let dia = '';
+  L.forEach(j => { if (j.data !== dia) { dia = j.data; html += `<h3>${j.data === hoje ? 'Hoje' : diaSem(j.data)} · ${dataPT(j.data)}</h3>`; } html += cardJob(j); });
+  if (!L.length) html += `<div class="card m" style="text-align:center">Sem trabalhos aqui.<br><br><button class="btn2 am" onclick="ir('novo')">➕ Marcar trabalho</button></div>`;
+  $('#main').innerHTML = html;
+}
+
+function editar(id) { const j = JOBS.find(x => x.id === id); if (j) { VISTA = 'editar'; render(); vForm(j); window.scrollTo(0, 0); } }
+function opts(L, v) { return L.map(x => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join(''); }
+
+function vForm(j) {
+  const rep = repassado(j);
+  const tecSel = rep ? '__rep' : (j.tecnico || 'Leo');
+  $('#main').innerHTML = `<h2>${j.id ? '✏️ Editar trabalho' : '➕ Novo trabalho'}</h2>
+  <div class="g2"><div><label>Data</label><input id="f_data" type="date" value="${esc(j.data || hojeS())}"></div>
+  <div><label>Hora</label><input id="f_hora" type="time" value="${esc(j.hora || '')}"></div></div>
+  <button class="btn2 am" style="margin-top:8px;width:100%" onclick="agoraJa()">⚡ Imediato (agora)</button>
+  <label>Nome do cliente</label><input id="f_nome" value="${esc(j.nome)}">
+  <div class="g2"><div><label>Telefone</label><input id="f_telefone" inputmode="tel" value="${esc(j.telefone)}"></div>
+  <div><label>NIF</label><input id="f_nif" inputmode="numeric" value="${esc(j.nif)}"></div></div>
+  <label>Morada</label><input id="f_morada" value="${esc(j.morada)}">
+  <label>Serviço</label><input id="f_servico" placeholder="Ex.: desentupimento de sanita" value="${esc(j.servico)}">
+  <label>Técnico</label><select id="f_tecnico" onchange="$('#boxRep').classList.toggle('hide',this.value!=='__rep')">${TECNICOS.map(t => `<option value="${t}" ${tecSel === t ? 'selected' : ''}>${t}</option>`).join('')}<option value="__rep" ${tecSel === '__rep' ? 'selected' : ''}>🔁 Trabalho repassado (escrever nome)</option></select>
+  <div id="boxRep" class="rep ${rep ? '' : 'hide'}"><label>Repassado a quem?</label><input id="f_repassado" placeholder="Nome da pessoa" value="${esc(String(j.tecnico || '').replace(/^Repassado: /, ''))}">
+   <label>💶 Valor que eu recebo (€)</label><input id="f_minhaParte" inputmode="decimal" placeholder="Só esta parte entra nas Finanças" value="${esc(j.minhaParte)}">
+   <div class="m" style="margin-top:6px">O resto do valor fica só guardado: é de quem fez o trabalho (não conta como gasto nem como lucro).</div></div>
+  <label>Estado</label><select id="f_estado">${opts(ESTADOS, j.estado || 'Agendado')}</select>
+  <div class="g2"><div><label>Valor do trabalho (€, sem IVA)</label><input id="f_valor" inputmode="decimal" value="${esc(j.valor)}" oninput="vIva()"></div>
+  <div><label>Fatura com IVA?</label><select id="f_fatura" onchange="vIva()">${opts(['Não', 'Sim'], j.fatura || 'Não')}</select></div></div>
+  <div class="m" id="ivaInfo" style="margin-top:4px"></div>
+  <div class="g2"><div><label>Material gasto (€)</label><input id="f_material" inputmode="decimal" value="${esc(j.material)}"></div>
+  <div><label>Pagamento</label><select id="f_pagamento">${opts(PAGAMENTOS, j.pagamento || 'Por pagar')}</select></div></div>
+  <label>Notas</label><textarea id="f_notas">${esc(j.notas)}</textarea>
+  ${j.criado ? `<div class="m" style="margin-top:6px">🕒 Marcado em ${dataPT(String(j.criado).slice(0, 10)).slice(0, 5)} às ${esc(String(j.criado).slice(11, 16))}</div>` : ''}
+  <button class="btn" id="bGuardar" onclick="guardar('${esc(j.id || '')}')">💾 Guardar</button>
+  ${j.id ? `<button class="del" onclick="apagar('${esc(j.id)}')">🗑️ Apagar trabalho</button>` : ''}
+  ${j.id ? `<button class="btn2" style="width:100%;margin-top:10px" onclick="ir('agenda')">← Voltar</button>` : ''}`;
+  vIva();
+}
+function vIva() {
+  const v = num($('#f_valor').value), f = $('#f_fatura').value === 'Sim';
+  $('#ivaInfo').innerHTML = v ? (f ? `IVA 23%: ${eur(r2(v * IVA_TAXA))} · Total ao cliente: <b>${eur(r2(v * (1 + IVA_TAXA)))}</b>` : `Total ao cliente: <b>${eur(v)}</b> (sem fatura)`) : '';
+}
+function agoraJa() { const d = new Date(); $('#f_data').value = d.toLocaleDateString('sv'); $('#f_hora').value = d.toTimeString().slice(0, 5); toast('⚡ Marcado para agora'); }
+const g = k => ($('#f_' + k) ? $('#f_' + k).value : '').trim();
+
+async function guardar(id) {
+  const t = g('tecnico');
+  const d = { id: id || '', data: g('data'), hora: g('hora'), nome: g('nome'), telefone: g('telefone'), nif: g('nif'), morada: g('morada'), servico: g('servico'),
+    estado: g('estado'), valor: g('valor').replace(',', '.'), fatura: g('fatura'), material: g('material').replace(',', '.'), pagamento: g('pagamento'), notas: g('notas') };
+  if (t === '__rep') {
+    if (!g('repassado')) return toast('Escreve o nome de quem fez o trabalho');
+    d.tecnico = 'Repassado: ' + g('repassado');
+    d.minhaParte = g('minhaParte').replace(',', '.');
+  } else { d.tecnico = t; d.minhaParte = ''; }
+  if (!d.data) return toast('Falta a data');
+  const b = $('#bGuardar'); b.disabled = true; b.textContent = 'A guardar…';
+  try {
+    const r = await api('guardar', d);
+    const i = JOBS.findIndex(x => x.id === r.id); if (i >= 0) JOBS[i] = r; else JOBS.push(r);
+    guardarCache(); toast('✅ Guardado'); FILTRO = r.data === hojeS() ? 'hoje' : 'prox'; ir('agenda');
+  } catch (e) { toast(e.message); b.disabled = false; b.textContent = '💾 Guardar'; }
+}
+async function apagar(id) {
+  if (!confirm('Apagar este trabalho?')) return;
+  try { await api('apagar', { id }); JOBS = JOBS.filter(x => x.id !== id); guardarCache(); toast('Apagado'); ir('agenda'); } catch (e) { toast(e.message); }
+}
+
+/* ---------- finanças ---------- */
+function cartao(tit, r) {
+  return `<div class="card"><div class="row"><b>${tit}</b><span class="sp"></span><span class="m">${r.n} trabalho(s)</span></div>
+  <div class="kpi" style="margin-top:8px"><div><span class="m">Entradas</span><b class="pos">${eur(r.ent)}</b></div><div><span class="m">Gastos</span><b class="neg">${eur(r.sai)}</b></div><div><span class="m">Lucro</span><b class="${r.lucro >= 0 ? 'pos' : 'neg'}">${r.lucro >= 0 ? '+' : '−'}${eur(Math.abs(r.lucro))}</b></div></div>
+  <div class="m" style="margin-top:6px">Trabalhos ${eur(r.trab)}${r.outras ? ' · outras entradas ' + eur(r.outras) : ''} · gastos ${eur(r.gastos)}${r.mat ? ' · material ' + eur(r.mat) : ''}${r.iva ? ` · IVA recebido (do Estado, não conta): ${eur(r.iva)}` : ''}</div></div>`;
+}
+function vFin() {
+  const hoje = hojeS(), s0 = segunda(hoje), mes = hoje.slice(0, 7);
+  const fimMes = m => { const [y, mm] = m.split('-').map(Number); return new Date(y, mm, 0).toLocaleDateString('sv'); };
+  const q = Math.floor((Number(mes.slice(5)) - 1) / 3), y = mes.slice(0, 4);
+  const qDe = y + '-' + String(q * 3 + 1).padStart(2, '0') + '-01', qAte = fimMes(y + '-' + String(q * 3 + 3).padStart(2, '0'));
+  const ivaQ = resumo(qDe, qAte).iva;
+  const porReceber = JOBS.filter(j => fechado(j) && (!j.pagamento || j.pagamento === 'Por pagar')).reduce((s, j) => s + (repassado(j) ? num(j.minhaParte) : num(j.valor)), 0);
+  let sem = '', ms = '';
+  for (let i = 0; i < 8; i++) { const x = new Date(s0 + 'T12:00'); x.setDate(x.getDate() - 7 * i); const a = x.toLocaleDateString('sv'), r = resumo(a, somaDomingo(a)); sem += `<tr><td>${dataPT(a).slice(0, 5)}</td><td>${eur(r.ent)}</td><td>${eur(r.sai)}</td><td class="${r.lucro >= 0 ? 'pos' : 'neg'}">${eur(r.lucro)}</td></tr>`; }
+  for (let i = 0; i < 6; i++) { const x = new Date(mes + '-15T12:00'); x.setMonth(x.getMonth() - i); const m = x.toLocaleDateString('sv').slice(0, 7), r = resumo(m + '-01', fimMes(m)); ms += `<tr><td>${x.toLocaleDateString('pt-PT', { month: 'short', year: 'numeric' })}</td><td>${eur(r.ent)}</td><td>${eur(r.sai)}</td><td class="${r.lucro >= 0 ? 'pos' : 'neg'}">${eur(r.lucro)}</td></tr>`; }
+  const movMes = MOVS.filter(m => String(m.data).slice(0, 7) === mes).sort((a, b) => a.data < b.data ? 1 : -1);
+  $('#main').innerHTML = `<h2>💶 Finanças</h2>
+  <div class="m">Só conta o que é teu: nos trabalhos repassados entra só o valor que recebes. Valores sem IVA.</div>
+  ${cartao('Esta semana', resumo(s0, somaDomingo(s0)))}
+  ${cartao('Este mês', resumo(mes + '-01', fimMes(mes)))}
+  <div class="card"><div class="row"><span>⏳ Por receber</span><span class="sp"></span><b style="color:var(--am)">${eur(porReceber)}</b></div>
+  ${ivaQ ? `<div class="row" style="margin-top:6px"><span>🧾 IVA a entregar (trimestre)</span><span class="sp"></span><b>${eur(ivaQ)}</b></div>` : ''}</div>
+  <h3>Adicionar gasto ou entrada</h3>
+  <div class="card"><div class="g2"><div><label>Tipo</label><select id="m_tipo" onchange="$('#m_cat').innerHTML=(this.value==='Entrada'?CAT_ENTRADA:CAT_GASTO).map(c=>'<option>'+c+'</option>').join('')"><option value="Saída">💸 Gasto</option><option value="Entrada">💰 Entrada</option></select></div>
+  <div><label>Data</label><input id="m_data" type="date" value="${hoje}"></div></div>
+  <label>Categoria</label><select id="m_cat">${opts(CAT_GASTO, '')}</select>
+  <label>Descrição</label><input id="m_desc" placeholder="Ex.: Gasóleo Galp">
+  <label>Valor (€)</label><input id="m_valor" inputmode="decimal">
+  <button class="btn" id="bMov" onclick="novoMov()">Adicionar</button></div>
+  <h3>Movimentos deste mês</h3>
+  <div class="card">${movMes.length ? `<table>${movMes.map(m => `<tr><td>${dataPT(m.data).slice(0, 5)} · ${esc(m.descricao || m.categoria)}<div class="m">${esc(m.categoria)}</div></td><td class="${m.tipo === 'Entrada' ? 'pos' : 'neg'}">${m.tipo === 'Entrada' ? '+' : '−'}${eur(m.valor)}</td><td style="width:30px"><button class="btn2" style="padding:4px 8px" onclick="apagarMov('${esc(m.id)}')">🗑</button></td></tr>`).join('')}</table>` : '<span class="m">Ainda sem movimentos este mês.</span>'}</div>
+  <h3>Histórico semanal</h3><div class="card"><table><tr><th>Semana</th><th>Entradas</th><th>Gastos</th><th>Lucro</th></tr>${sem}</table></div>
+  <h3>Histórico mensal</h3><div class="card"><table><tr><th>Mês</th><th>Entradas</th><th>Gastos</th><th>Lucro</th></tr>${ms}</table></div>`;
+}
+async function novoMov() {
+  const d = { tipo: $('#m_tipo').value, data: $('#m_data').value, categoria: $('#m_cat').value, descricao: $('#m_desc').value.trim(), valor: $('#m_valor').value.replace(',', '.') };
+  if (!(num(d.valor) > 0)) return toast('Falta o valor');
+  const b = $('#bMov'); b.disabled = true;
+  try { const r = await api('mov_novo', d); MOVS.push(r); guardarCache(); toast('✅ Adicionado'); vFin(); } catch (e) { toast(e.message); b.disabled = false; }
+}
+async function apagarMov(id) {
+  if (!confirm('Apagar este movimento?')) return;
+  try { await api('mov_apagar', { id }); MOVS = MOVS.filter(m => m.id !== id); guardarCache(); vFin(); } catch (e) { toast(e.message); }
+}
+
+/* ---------- arranque ---------- */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (PIN) { api('login').then(u => { EU = u; render(); carregar(); }).catch(() => { if (JOBS.length) { EU = { nome: '…' }; render(); } else render(); }); }
+render();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && EU) carregar(); });
+</script>
+</body>
 </html>
